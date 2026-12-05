@@ -431,7 +431,15 @@
   6 轮）。判间歇，按 c416163 先例同 SHA rerun。
 - **改进**：两个同形 renderer 失败用例（4035/4055）
   `CHECK` → `CHECK_MESSAGE` 携带 child output——下次命中，
-  race 报告直接出现在 CI 日志，归因不再靠猜。
+  race 报告直接出现在 CI 日志，归因不再靠猜。（已落地 `4e554bb`，
+  码上两处 `CHECK_MESSAGE` + 码注引本 run。）
+- **复现战役续（2026-12-05，新树 build-tsan1205 = CI 同配方
+  `--preset linux-system -fsanitize=thread -g`）**：目标用例全名
+  `-tc` 精确匹配（1 ran | 79 skipped 口径正常）40 轮 + 带 24 变量
+  夹具 env 的 `soar_cli_tests` 全套 2 轮（40.2s/轮，X11 臂按 tsan
+  口径跳过）——**全零命中**；本地累计 27（build-tsan1016）+ 42
+  （本轮）= **69 轮零复现**。间歇判定维持；归因不再叠本地轮数
+  （边际收益趋零），等 CI 命中由 `CHECK_MESSAGE` 出报告本体。
 ## 7. scrape 批把库 overlay 整体抬高一行，走查坐标错位（已修复）
 
 - **现象**：run 38792276031 coverage 腿（4e554bb）library overlay 走查
