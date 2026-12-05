@@ -79,11 +79,17 @@
 #    include "backends/imgui_impl_sdl2.h"
 #    include "backends/imgui_impl_sdlrenderer2.h"
 #  endif
+#endif  // SOAR_WITH_SDL2
 
+// The namespace stays outside the SDL2 fence: without SDL2 the file still
+// defines runPlayerWindow (its no-window stub below), so both the opener
+// and the closing brace must survive the fence on every configuration
+// (source-layering audit: the CLI-only build never compiled before).
 namespace soar::app {
-namespace {
 
 #ifdef SOAR_WITH_SDL2
+namespace {
+
 // The keycode table in ui/shortcuts.h mirrors SDL_Keycode by value — the
 // keydown handler below hands SDL event syms straight to ShortcutMap (the
 // pure-logic library stays SDL-free; SOAR_ENABLE_SDL2 is optional). Drift
@@ -159,7 +165,6 @@ static_assert(static_cast<int>(SDLK_KP_0) == static_cast<int>(kKeyNum0));
 static_assert(static_cast<int>(SDLK_KP_PERIOD) == static_cast<int>(kKeyNumPeriod));
 static_assert(static_cast<int>(SDLK_MENU) == static_cast<int>(kKeyMenu));
 static_assert(static_cast<int>(SDLK_KP_EQUALS) == static_cast<int>(kKeyNumEquals));
-#endif
 
 using milliseconds = std::chrono::milliseconds;
 
